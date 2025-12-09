@@ -1,0 +1,95 @@
+<meta charset="UTF-8">
+<script>
+let alunos = ["João", "Maria", "Pedro", "Ana", "Carlos"];
+let notas = [];
+
+
+function validarNota(n) {
+    while (n < 0 || n > 10 || isNaN(n)) {
+        n = Number(prompt("Nota inválida! Digite entre 0 e 10:"));
+    }
+    return n;
+}
+
+
+function adicionarNotas() {
+    notas = []; 
+
+    for (let aluno of alunos) {
+        let notasAluno = [];
+
+        for (let i = 1; i <= 4; i++) {
+            let n = Number(prompt(`Digite a nota ${i} de ${aluno}:`));
+            notasAluno.push(validarNota(n));
+        }
+
+        notas.push(notasAluno);
+    }
+}
+
+
+function calcularMedia(notasAluno) {
+    let soma = 0;
+
+    for (let n of notasAluno) soma += n;
+
+    return soma / notasAluno.length;
+}
+
+
+function classificar(media) {
+    if (media >= 9) return "Excelente";
+    else if (media >= 7) return "Bom";
+    else if (media >= 5) return "Regular";
+    else return "Insuficiente";
+}
+
+
+function gerarRelatorio() {
+    for (let i = 0; i < alunos.length; i++) {
+        let media = calcularMedia(notas[i]);
+
+        console.log(`Aluno: ${alunos[i]}`);
+        console.log(`Notas: ${notas[i].join(", ")}`);
+        console.log(`Média: ${media.toFixed(2)}`);
+        console.log(`Desempenho: ${classificar(media)}`);
+      
+    }
+}
+
+
+function removerAluno() {
+    let nome = prompt("Nome para remover:").trim();
+
+    let i = alunos.findIndex(a => a.toLowerCase() === nome.toLowerCase());
+    if (i === -1) return alert("Aluno não encontrado!");
+
+    alunos.splice(i, 1);
+    notas.splice(i, 1);
+
+    alert("Aluno removido!");
+}
+
+
+function menu() {
+    let op;
+
+    do {
+        op = Number(prompt(
+            "1 - Cadastrar notas\n" +
+            "2 - Remover aluno\n" +
+            "3 - Relatório\n" +
+            "4 - Listar alunos\n" +
+            "5 - Sair"
+        ));
+
+        if (op === 1) adicionarNotas();
+        else if (op === 2) removerAluno();
+        else if (op === 3) gerarRelatorio();
+        else if (op === 4) alert(alunos.join("\n"));
+    } while (op !== 5);
+}
+
+menu();
+</script>
+
